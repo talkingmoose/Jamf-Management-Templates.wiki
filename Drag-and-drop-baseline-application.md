@@ -1,0 +1,106 @@
+"Baseline applications" are those applications an organization *requires* be installed on all devices or a group of devices. If a baseline application is not installed and is not up-to-date with the organization's preferred version, the device is considered "below baseline".
+
+Use Jamf to identify devices below baseline and automatically bring them up to baseline.
+
+One of Apple's two supported methods of installation is drag-and-drop. Full management for drag-and-drop applications uses a combination of:
+
+- One installer package
+- Two Smart Groups
+- Four policies
+- One shell script
+
+## Installer Package
+
+Deploy all managed applications to the /Applications folder. Use Composer or another package building tool to build an installer (DMG or PKG).
+
+![Package](images/package-applications.png)
+
+## Removal Script
+
+Add the "Remove Application" script to JSS Settings > Computer Management > Scripts.
+
+		#!/bin/sh
+
+		applicationPath="$4"
+		
+		echo "Removing application: $applicationPath"
+
+		rm -Rf "$applicationPath"
+
+		exit 0
+
+## Smart Groups
+
+Smart group names should only describe the collection of items they contain and be reusable. Don't name smart groups for the desired state you want to accomplish and don't name them for what they're missing.
+
+### Smart Group 1: Mozilla Firefox Installed
+
+Create a smart group identifying all Macs with the software already installed.
+
+![Mozilla Firefox Installed](images/smart-group-mozilla-firefox-installed.png)
+
+### Smart Gorup 2: Mozilla Firefox Up-to-date
+
+Create a smart group identifying all Macs where the application verions is up-to-date.
+
+![Mozilla Firefox Up-to-date](images/smart-group-mozilla-firefox-up-to-date.png)
+
+## Policies
+
+Policies names should generally describe what they do and and be resuable. Don't include application version numbers, department names and similar limiting information in policy names and don't name them for the desired state you want to accomplish.
+
+### Policy 1: Main - Mozilla Firefox
+
+Create a policy to install the current version of baseline software.
+
+1. Packages payload > Add the installer package.
+2. Set the Frequency to Ongoing.
+3. Create a custom trigger name such as "Main-MozillaFirefox".
+4. Scope the policy to All Computers.
+
+![Main - Mozilla Firefox](images/policy-main-mozilla-firefox.png)
+
+### Policy 2: Install Mozilla Firefox
+
+Create a policy to install the baseline software.
+
+1. Maintenance payload > Enable Update Inventory.
+2. Files and Processes payload > Execute Command field > enter `jamf policy -event Main-MozillaFirefox`.
+2. Set the Frequency to Ongoing.
+3. Set the trigger to Check-in.
+4. Scope the policy to All Managed Clients or to a specific group. Exclude the Smart Group "Mozilla Firefox Installed".
+
+![Install Mozilla Firefox](images/policy-install-mozilla-firefox.png)
+
+### Policy 3: Update Mozilla Firefox
+
+Create a policy to install the baseline software.
+
+1. Scripts payload > Add the "Remove Application" script. Set the "Application Path" parameter field to "/Applications/Firefox.app". Set its priority to "Before".
+2. Maintenance payload > Enable Update Inventory.
+3. Files and Processes payload > Execute Command field > enter `jamf policy -event Main-MozillaFirefox`.
+2. Set the Frequency to Ongoing.
+3. Set the trigger to Login.
+4. Scope the policy to the Smart Group "Mozilla Firefox Installed". Exclude the Smart Group "Firefox Up-To-Date".
+
+![Install Mozilla Firefox](images/policy-update-mozilla-firefox.png)
+
+### Policy 4: Uninstall Mozilla Firefox
+
+Create a policy to install the baseline software.
+
+1. Scripts payload > Add the "Remove Application" script. Set the "Application Path" parameter field to "/Applications/Firefox.app". Set its priority to "Before".
+2. Maintenance payload > Enable Update Inventory.
+2. Set the Frequency to Ongoing.
+3. Enable the policy for Self Service.
+4. Scope the policy to users or groups authorized to remove baseline software.
+
+![Install Mozilla Firefox](images/policy-uninstall-mozilla-firefox.png)
+
+## Ongoing Maintenance
+
+Jamf needs no new Smart Groups or Policies for ongoing maintenance updates. When ready to deploy an update to an application, update the following items:
+
+1. Create a new installer package with the updated software.
+2. Edit the Policy "Main - Mozilla Firefox" to install the new package.
+3. Edit the Smart Group "Mozilla Firefox Up-To-Date" to use the new software version.
