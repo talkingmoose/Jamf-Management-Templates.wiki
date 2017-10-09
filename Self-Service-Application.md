@@ -1,5 +1,7 @@
 **Self Service applications** are *optional* applications an organization offers users via Jamf Pro Self Service. While the user may opt to install the application, the administrator is responsible for patch management until the user opts to remove it.
 
+To avoid confusing the user, Self Service should only display a single policy with clear information about what the policy will do. If an application is not installed, the policy should indicate it will *install* the application. If an application is already installed, the policy should indicate it will *remove* the application.
+
 One of Apple's two supported methods of installation is drag-and-drop. Self Service management for drag-and-drop applications uses a combination of:
 
 - One installer package
@@ -99,9 +101,9 @@ Create a policy to remove the baseline software.
 2. Scripts > Add the "Remove Application" script. Set the "Application Path" parameter field to "/Applications/Firefox.app". Set its priority to "Before".
 3. Maintenance > Enable Update Inventory.
 4. Scope the policy to users or groups authorized to remove baseline software.
-5. Enable the policy for Self Service.
-	Button Name: Remove
-	Description: "Removes Mozilla Firefox. At any time, return to Self Service to install the software."
+5. Enable the policy for Self Service.  
+  Button Name: Remove  
+  Description: "Removes Mozilla Firefox. At any time, return to Self Service to install the software."
 
 ![Install Mozilla Firefox](images/self-service-remove-mozilla-firefox.png)
 
