@@ -83,7 +83,9 @@ Create a policy to install the baseline software.
 Create a policy to install the baseline software.
 
 1. General > Frequency > Ongoing.
-2. Scripts > Add the "Remove Application" script. Set the "Application Path" parameter field to "/Applications/Firefox.app". Set its priority to "Before".
+2. Scripts > Add the "Remove Application" script.  
+  Set the "Application Path" parameter field to "/Applications/Firefox.app".  
+  Set its priority to "Before".
 3. Maintenance > Enable Update Inventory.
 4. Files and Processes > Execute Command field > Enter:
 

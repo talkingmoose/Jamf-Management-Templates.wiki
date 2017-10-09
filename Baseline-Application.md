@@ -69,7 +69,7 @@ Create a policy to install the baseline software.
 3. Maintenance > Enable Update Inventory.
 4. Files and Processes > Execute Command field > Enter:
 
-	jamf policy -event Main-MozillaFirefox
+		jamf policy -event Main-MozillaFirefox
 
 5. Scope the policy to All Managed Clients or to a specific group.  
   Exclude the Smart Group "Mozilla Firefox Installed".
@@ -110,7 +110,7 @@ Create a policy to install the baseline software.
 	Description: "Removes Mozilla Firefox. At any time, return to Self Service to install the software."
 5. Scope the policy to users or user groups authorized to remove baseline software.
 
-![Install Mozilla Firefox](images/policy-uninstall-mozilla-firefox.png)
+![Install Mozilla Firefox](images/policy-remove-mozilla-firefox.png)
 
 ## Ongoing Maintenance
 
