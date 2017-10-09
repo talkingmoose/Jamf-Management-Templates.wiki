@@ -19,15 +19,15 @@ Deploy all managed applications to the /Applications folder. Use Composer or ano
 
 Add the "Remove Application" script to JSS Settings > Computer Management > Scripts.
 
-		#!/bin/sh
+	#!/bin/sh
 
-		applicationPath="$4"
+	applicationPath="$4"
 		
-		echo "Removing application: $applicationPath"
+	echo "Removing application: $applicationPath"
 
-		rm -Rf "$applicationPath"
+	rm -Rf "$applicationPath"
 
-		exit 0
+	exit 0
 
 ## Smart Groups
 
@@ -71,9 +71,9 @@ Create a policy to install the baseline software.
 		jamf policy -event Main-MozillaFirefox
 
 4. Scope the policy to All Managed Clients or to a specific group. Exclude the Smart Group "Mozilla Firefox Installed".
-5. Enable Self Service:
-	Button Name: Install
-	Description: "Installs Mozilla Firefox. IT will maintain software updates for you automatically. At any time, return to Self Service to remove the software."
+5. Enable Self Service:  
+  Button Name: Install  
+  Description: "Installs Mozilla Firefox. IT will maintain software updates for you automatically. At any time, return to Self Service to remove the software."
 6. User Interaction > Complete Message: "Mozilla Firefox is now installed."
 
 ![Install Mozilla Firefox](images/self-service-install-mozilla-firefox.png)
@@ -89,7 +89,8 @@ Create a policy to install the baseline software.
 
 		jamf policy -event Main-MozillaFirefox
 
-5. Scope the policy to the Smart Group "Mozilla Firefox Installed". Exclude the Smart Group "Firefox Up-To-Date".
+5. Scope the policy to the Smart Group "Mozilla Firefox Installed".  
+  Exclude the Smart Group "Firefox Up-To-Date".
 
 ![Install Mozilla Firefox](images/policy-update-mozilla-firefox.png)
 
@@ -100,7 +101,7 @@ Create a policy to remove the baseline software.
 1. General > Frequency > Ongoing.
 2. Scripts > Add the "Remove Application" script. Set the "Application Path" parameter field to "/Applications/Firefox.app". Set its priority to "Before".
 3. Maintenance > Enable Update Inventory.
-4. Scope the policy to users or groups authorized to remove baseline software.
+4. Scope the policy to the Smart Group "Mozilla Firefox Installed".
 5. Enable the policy for Self Service.  
   Button Name: Remove  
   Description: "Removes Mozilla Firefox. At any time, return to Self Service to install the software."

@@ -19,15 +19,15 @@ Deploy all managed applications to the /Applications folder. Use Composer or ano
 
 Add the "Remove Application" script to JSS Settings > Computer Management > Scripts.
 
-		#!/bin/sh
+	#!/bin/sh
 
-		applicationPath="$4"
+	applicationPath="$4"
 		
-		echo "Removing application: $applicationPath"
+	echo "Removing application: $applicationPath"
 
-		rm -Rf "$applicationPath"
+	rm -Rf "$applicationPath"
 
-		exit 0
+	exit 0
 
 ## Smart Groups
 
@@ -53,9 +53,9 @@ Policies names should generally describe what they do and and be resuable. Don't
 
 Create a policy to install the current version of baseline software.
 
-1. Packages payload > Add the installer package.
-2. Set the Frequency to Ongoing.
-3. Create a custom trigger name such as "Main-MozillaFirefox".
+1. General > Frequency > Ongoing.
+2. General > Create a custom trigger name such as "Main-MozillaFirefox".
+3. Packages > Add the installer package.
 4. Scope the policy to All Computers.
 
 ![Main - Mozilla Firefox](images/policy-main-mozilla-firefox.png)
@@ -64,14 +64,16 @@ Create a policy to install the current version of baseline software.
 
 Create a policy to install the baseline software.
 
-1. Maintenance payload > Enable Update Inventory.
-2. Files and Processes payload > Execute Command field > Enter:
+1. General > Frequency > Ongoing.
+2. General > Trigger > Check-in.
+3. Maintenance > Enable Update Inventory.
+4. Files and Processes > Execute Command field > Enter:
 
-		jamf policy -event Main-MozillaFirefox
+	jamf policy -event Main-MozillaFirefox
 
-3. Set the Frequency to Ongoing.
-4. Set the trigger to Check-in.
-5. Scope the policy to All Managed Clients or to a specific group. Exclude the Smart Group "Mozilla Firefox Installed".
+5. Scope the policy to All Managed Clients or to a specific group.  
+  Exclude the Smart Group "Mozilla Firefox Installed".
+6. User Interaction > Complete Message: "Mozilla Firefox is now installed."
 
 ![Install Mozilla Firefox](images/policy-install-mozilla-firefox.png)
 
@@ -79,15 +81,18 @@ Create a policy to install the baseline software.
 
 Create a policy to install the baseline software.
 
-1. Scripts payload > Add the "Remove Application" script. Set the "Application Path" parameter field to "/Applications/Firefox.app". Set its priority to "Before".
-2. Maintenance payload > Enable Update Inventory.
-3. Files and Processes payload > Execute Command field > Enter:
+1. General > Frequency > Ongoing.
+2. General > Trigger > Login.
+3. Scripts > Add the "Remove Application" script.  
+  Set the "Application Path" parameter field to "/Applications/Firefox.app".  
+  Set its priority to "Before".
+4. Maintenance  > Enable Update Inventory.
+5. Files and Processes  > Execute Command field > Enter:
 
 		jamf policy -event Main-MozillaFirefox
 
-4. Set the Frequency to Ongoing.
-5. Set the trigger to Login.
-6. Scope the policy to the Smart Group "Mozilla Firefox Installed". Exclude the Smart Group "Firefox Up-To-Date".
+6. Scope the policy to the Smart Group "Mozilla Firefox Installed".  
+  Exclude the Smart Group "Firefox Up-To-Date".
 
 ![Install Mozilla Firefox](images/policy-update-mozilla-firefox.png)
 
@@ -95,11 +100,15 @@ Create a policy to install the baseline software.
 
 Create a policy to install the baseline software.
 
-1. Scripts payload > Add the "Remove Application" script. Set the "Application Path" parameter field to "/Applications/Firefox.app". Set its priority to "Before".
-2. Maintenance payload > Enable Update Inventory.
-2. Set the Frequency to Ongoing.
-3. Enable the policy for Self Service.
-4. Scope the policy to users or groups authorized to remove baseline software.
+1. General > Frequency > Ongoing.
+2. Scripts > Add the "Remove Application" script.  
+  Set the "Application Path" parameter field to "/Applications/Firefox.app".  
+  Set its priority to "Before".
+3. Maintenance > Enable Update Inventory.
+4. Enable the policy for Self Service.  
+	Button Name: Remove  
+	Description: "Removes Mozilla Firefox. At any time, return to Self Service to install the software."
+5. Scope the policy to users or user groups authorized to remove baseline software.
 
 ![Install Mozilla Firefox](images/policy-uninstall-mozilla-firefox.png)
 
