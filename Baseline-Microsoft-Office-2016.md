@@ -12,7 +12,7 @@ One of Apple's two supported methods of installation is an Installer Package. Fu
 
 ## Installer Package
 
-Microsoft delivers ![Office 2016](https://go.microsoft.com/fwlink/?linkid=525133) as an Apple Installer package. Upload the package to Jamf Pro.
+Microsoft delivers [Office 2016](https://go.microsoft.com/fwlink/?linkid=525133) as an Apple Installer package. Upload the package to Jamf Pro.
 
 Optionally, volume license customers may want to add the Microsoft_Office_2016_VL_Serializer_2.0.pkg package from the Volume License Service Center to Jamf.
 
