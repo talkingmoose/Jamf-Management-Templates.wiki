@@ -107,16 +107,18 @@ Create a configuration profile to manage how Microsoft AutoUpdate checks for upd
 
 1. General > Distribution Method > Install Automatically.
 2. General > Level > Computer Level.
-3. Custom Settings > Upload the following plist:
+3. Custom Settings > Preference Domain: com.microsoft.autoupdate2
+4. Upload the following plist file:
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-    <dict>
-        <key>HowToCheck</key>
-        <string>AutomaticDownload</string>
-    </dict>
-    </plist>
+    ```<?xml version="1.0" encoding="UTF-8"?>  
+  <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">  
+  <plist version="1.0">  
+  <dict>  
+    <key>HowToCheck</key>  
+    <string>AutomaticDownload</string>  
+  </dict>  
+  </plist>
+    ```
 
 4. Scope the policy to the Smart Group "Microsoft Office 2016 Installed".
 
