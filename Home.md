@@ -2,7 +2,9 @@
 
 **Management is constant, self-evaluating and ongoing.**
 
-Use your Jamf server as a management tool not a task tool. If a baseline policy installs an application and a user later removes it, Jamf should re-install it. If a Self Service policy installs an application, Jamf should manage updates for a user until the user decides to remove the application.
+Use your Jamf server as a management tool not a task tool.
+
+If a baseline policy installs an application and a user later removes it, Jamf should re-install it. If a Self Service policy installs an application, Jamf should manage updates for a user until the user decides to remove the application.
 
 These templates provide examples for managing most types of applications using Jamf Pro following the following 1-2-3 cycle:
 
