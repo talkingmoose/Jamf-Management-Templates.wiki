@@ -13,3 +13,5 @@ These templates provide examples for managing most types of applications using J
 3. Removal
 
 Once in place, a Jamf Pro administrator should only need to follow the Ongoing Maintenance instructions to keep applications patched.
+
+Management applies to preferences and settings too. Refer to the Security settings (CIS) in the sidebar for a method to use Jamf Pro for establishing a security baseline for your Macs and then reporting and remediating devices that fall below baseline.
