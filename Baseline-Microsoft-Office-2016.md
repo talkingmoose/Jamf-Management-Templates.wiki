@@ -103,7 +103,7 @@ Microsoft does not offer a removal tool. Add the "Remove Microsoft Office 2016" 
 
 Configuration profile names should only describe their settings.
 
-Create a configuration profile to manage how Microsoft AutoUpdate checks for updates. The "AutomaticDownload" will silently download and install available updates or prompt users to quit running applications before applying the updates.
+Create a configuration profile to manage how Microsoft AutoUpdate checks for updates. The "AutomaticDownload" setting will silently download and install available updates or prompt users to quit running applications before applying the updates.
 
 1. General > Distribution Method > Install Automatically.
 2. General > Level > Computer Level.
@@ -173,7 +173,7 @@ Create a policy to install Microsoft Office 2016.
 
 ### Policy 3: Remove Microsoft Office 2016
 
-Create a policy to install the baseline software.
+Create a policy to remove Microsoft Office 2016.
 
 1. General > Frequency > Ongoing.
 2. Scripts > Add the "Remove Microsoft Office 2016" script.  
@@ -200,8 +200,8 @@ This template uses a configuration profile to keep Microsoft Office 2016 up to d
 
 ## Ongoing Maintenance
 
-Jamf Pro needs no new Smart Groups or Policies to install software updates. When ready to deploy an update to a drag-and-drop application, update the following items:
+Jamf Pro needs no new Smart Groups or Policies to install software updates. Microsoft AutoUpdate will handle them automatically. When ready to deploy a newer version of Microsoft Office 2016, update the following items:
 
-1. Create a new installer package with the updated software.
+1. Upload the new installer package.
 2. Edit the Policy "Main - Microsoft Office 2016" to install the new package.
 3. Edit the Smart Group "Microsoft Office 2016 Up-To-Date" to use the new software version.
