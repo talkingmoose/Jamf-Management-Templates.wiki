@@ -2,12 +2,12 @@
 
 To avoid confusing the user, Self Service should only display a single policy with clear information about what the policy will do. If an application is not installed, the policy should indicate it will *install* the application. If an application is already installed, the policy should indicate it will *remove* the application.
 
-One of Apple's two supported methods of installation is drag-and-drop. Self Service management for drag-and-drop applications uses a combination of:
+One of Apple's two supported methods of installation is drag-and-drop. Self Service management for Mozilla Firefox uses a combination of:
 
 - One installer package
-- Two Smart Groups
+- One script
+- Two smart groups
 - Four policies
-- One shell script
 
 ## Installer Package
 
@@ -51,7 +51,7 @@ Policies names should generally describe what they do and and be resuable. Don't
 
 ### Policy 1: Main - Mozilla Firefox
 
-Create a policy to install the current version of baseline software.
+Create a policy to install the current version of Mozilla Firefox.
 
 1. General > Frequency > Ongoing.
 2. General > Create a custom trigger name such as "Main-MozillaFirefox".
@@ -62,7 +62,7 @@ Create a policy to install the current version of baseline software.
 
 ### Policy 2: Install Mozilla Firefox
 
-Create a policy to install the baseline software.
+Create a policy to install Mozilla Firefox.
 
 1. General > Frequency > Ongoing.
 2. Maintenance > Enable Update Inventory.
@@ -80,7 +80,7 @@ Create a policy to install the baseline software.
 
 ### Policy 3: Update Mozilla Firefox
 
-Create a policy to install the baseline software.
+Create a policy to update Mozilla Firefox.
 
 1. General > Frequency > Ongoing.
 2. Scripts > Add the "Remove Application" script.  
@@ -92,13 +92,13 @@ Create a policy to install the baseline software.
 		jamf policy -event Main-MozillaFirefox
 
 5. Scope the policy to the Smart Group "Mozilla Firefox Installed".  
-  Exclude the Smart Group "Firefox Up-To-Date".
+  Exclude the Smart Group "Mozilla Firefox Up-To-Date".
 
 ![Install Mozilla Firefox](images/policy-update-mozilla-firefox.png)
 
 ### Policy 4: Remove Mozilla Firefox
 
-Create a policy to remove the baseline software.
+Create a policy to remove Mozilla Firefox.
 
 1. General > Frequency > Ongoing.
 2. Scripts > Add the "Remove Application" script. Set the "Application Path" parameter field to "/Applications/Firefox.app". Set its priority to "Before".

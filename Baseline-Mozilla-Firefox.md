@@ -2,12 +2,12 @@
 
 Use Jamf Pro to identify devices below baseline and automatically bring them up to the baseline.
 
-One of Apple's two supported methods of installation is drag-and-drop. Full management for drag-and-drop applications uses a combination of:
+One of Apple's two supported methods of installation is drag-and-drop. Full management for Mozilla Firefox uses a combination of:
 
 - One installer package
-- Two Smart Groups
+- One script
+- Two smart groups
 - Four policies
-- One shell script
 
 ## Installer Package
 
@@ -51,7 +51,7 @@ Policies names should generally describe what they do and and be resuable. Don't
 
 ### Policy 1: Main - Mozilla Firefox
 
-Create a policy to install the current version of baseline software.
+Create a policy to install the current version of Mozilla Firefox.
 
 1. General > Frequency > Ongoing.
 2. General > Create a custom trigger name such as "Main-MozillaFirefox".
@@ -62,7 +62,7 @@ Create a policy to install the current version of baseline software.
 
 ### Policy 2: Install Mozilla Firefox
 
-Create a policy to install the baseline software.
+Create a policy to install Mozilla Firefox.
 
 1. General > Frequency > Ongoing.
 2. General > Trigger > Check-in.
@@ -79,7 +79,7 @@ Create a policy to install the baseline software.
 
 ### Policy 3: Update Mozilla Firefox
 
-Create a policy to install the baseline software.
+Create a policy to update Mozilla Firefox.
 
 1. General > Frequency > Ongoing.
 2. General > Trigger > Login.
@@ -92,13 +92,13 @@ Create a policy to install the baseline software.
 		jamf policy -event Main-MozillaFirefox
 
 6. Scope the policy to the Smart Group "Mozilla Firefox Installed".  
-  Exclude the Smart Group "Firefox Up-To-Date".
+  Exclude the Smart Group "Mozilla Firefox Up-To-Date".
 
-![Install Mozilla Firefox](images/policy-update-mozilla-firefox.png)
+![Update Mozilla Firefox](images/policy-update-mozilla-firefox.png)
 
-### Policy 4: Uninstall Mozilla Firefox
+### Policy 4: Remove Mozilla Firefox
 
-Create a policy to install the baseline software.
+Create a policy to install Mozilla Firefox.
 
 1. General > Frequency > Ongoing.
 2. Scripts > Add the "Remove Application" script.  
@@ -108,9 +108,9 @@ Create a policy to install the baseline software.
 4. Enable the policy for Self Service.  
 	Button Name: Remove  
 	Description: "Removes Mozilla Firefox. At any time, return to Self Service to install the software."
-5. Scope the policy to users or user groups authorized to remove baseline software.
+5. Scope the policy to users or user groups authorized to remove Mozilla Firefox.
 
-![Install Mozilla Firefox](images/policy-remove-mozilla-firefox.png)
+![Remove Mozilla Firefox](images/policy-remove-mozilla-firefox.png)
 
 ## Ongoing Maintenance
 
